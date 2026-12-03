@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MediCare Pharmacy – Online Medicine Shop</title>
+<meta name="description" content="Order medicines and healthcare products online via WhatsApp or Messenger. Sample demo storefront.">
+<style>
+:root{--g:#0f9d58;--gd:#0b7a44;--b:#e6f4fb;--bg:#f7fbf9;--card:#fff;--tx:#17302a;--mu:#5d7570;--bd:#d9e8e2;--wa:#25d366;--ms:#0084ff;--rx:#b4232c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#34c47c;--gd:#2aa866;--b:#12303a;--bg:#0e1a17;--card:#15251f;--tx:#e6f2ee;--mu:#9bb3ac;--bd:#25403a;--rx:#ff7b84;color-scheme:dark}}
+:root[data-theme="dark"]{--g:#34c47c;--gd:#2aa866;--b:#12303a;--bg:#0e1a17;--card:#15251f;--tx:#e6f2ee;--mu:#9bb3ac;--bd:#25403a;--rx:#ff7b84;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:60}
+a{color:inherit;text-decoration:none}.w{max-width:1120px;margin:auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:50}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--g)}.logo span{color:var(--tx)}
+.nav nav{display:flex;gap:16px;margin-left:auto;font-size:14px;color:var(--mu)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--g);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:var(--gd)}.btn.o{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.btn.wa{background:var(--wa);color:#073b1d}.btn.ms{background:var(--ms)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.sb{display:flex;gap:8px;width:100%}.sb input{flex:1}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;width:100%}
+.hero{background:linear-gradient(120deg,var(--b),var(--bg));padding:44px 0;animation:f .6s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 10px;line-height:1.15}.hero p{color:var(--mu);max-width:560px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+h2{font-size:24px;margin:36px 0 14px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:14px;text-align:center;cursor:pointer;font-weight:600;font-size:14px;transition:.15s}
+.cat:hover,.cat.on{border-color:var(--g);background:var(--b)}.cat i{display:block;font-style:normal;font-size:26px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tools select{width:auto;flex:1;min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.p{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;transition:.2s;animation:f .4s}
+.p:hover{box-shadow:0 6px 18px rgba(15,157,88,.15);transform:translateY(-2px)}
+.img{height:96px;border-radius:10px;background:var(--b);display:grid;place-items:center;font-size:44px;position:relative}
+.tag{position:absolute;top:6px;left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--g);color:#fff}
+.tag.rx{left:auto;right:6px;background:var(--rx)}
+.p h3{margin:4px 0 0;font-size:16px}.mu{color:var(--mu);font-size:13px}
+.pr b{font-size:18px;color:var(--g)}.pr s{color:var(--mu);font-size:13px;margin-left:6px}
+.st{font-size:12px;font-weight:600}.in{color:var(--g)}.out{color:var(--rx)}
+.acts{display:flex;gap:6px;margin-top:auto;padding-top:6px}.acts .btn{flex:1;padding:8px 6px;font-size:13px}
+.pg{display:flex;gap:6px;justify-content:center;margin:18px 0;flex-wrap:wrap}.pg button{min-width:38px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.offer{background:linear-gradient(120deg,var(--g),var(--gd));color:#fff;border-radius:16px;padding:22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}
+footer{background:var(--card);border-top:1px solid var(--bd);margin-top:40px;padding:26px 0;font-size:14px;color:var(--mu)}
+.fl{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:40}
+.fl a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:100;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px}
+.ov.s{display:flex}.md{background:var(--bg);border-radius:16px;max-width:520px;width:100%;padding:18px;margin:auto}
+.md.dr{margin:0 0 0 auto;min-height:calc(100% - 0px)}
+.md h3{margin:0 0 10px}.x{float:right;background:none;border:0;font-size:22px;color:var(--tx);cursor:pointer}
+.ln{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}.ln div:first-child{flex:1}
+.q{display:flex;align-items:center;gap:6px}.q button{width:28px;height:28px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.tot{display:flex;justify-content:space-between;padding:4px 0}.tot.f{font-weight:800;font-size:18px;border-top:2px solid var(--bd);margin-top:6px;padding-top:8px}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+.note{background:var(--b);border-left:4px solid var(--rx);border-radius:8px;padding:10px;font-size:13px;margin:10px 0}
+.badge{background:var(--rx);color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;margin-left:4px}
+@media(max-width:640px){.nav nav{display:none}}
+</style></head><body>
+<header><div class="w nav">
+<a class="logo" href="#top">✚ Medi<span>Care</span> Pharmacy</a>
+<nav><a href="#shop">Medicines</a><a href="#offers">Offers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<button class="btn o" id="setBtn" title="Shop settings">⚙ Settings</button>
+<button class="btn" id="cartBtn">🛒 Cart<span class="badge" id="cc">0</span></button>
+<div class="sb"><input id="q" type="search" placeholder="Search medicines, brands, manufacturers…" aria-label="Search medicines"><button class="btn" id="qb">Search</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+<h1>Trusted medicines, delivered to your door</h1>
+<p>Order genuine healthcare products in minutes. No account needed – send your order straight to our pharmacist on WhatsApp or Messenger.</p>
+<div class="row"><a class="btn wa" id="waHero" target="_blank" rel="noopener">WhatsApp us</a><a class="btn ms" id="msHero" target="_blank" rel="noopener">Messenger</a><a class="btn o" href="#shop">Browse medicines</a></div>
+</div></section>
+
+<div class="w">
+<h2>Popular categories</h2><div class="cats" id="cats"></div>
+
+<h2 id="shop">All medicines</h2>
+<div class="tools">
+<select id="sort" aria-label="Sort"><option value="">Sort: Featured</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="n">Name A–Z</option></select>
+<select id="rxf" aria-label="Filter"><option value="">All types</option><option value="otc">No prescription</option><option value="rx">Prescription required</option></select>
+<select id="stf" aria-label="Stock"><option value="">Any stock</option><option value="in">In stock only</option></select>
+</div>
+<div class="grid" id="grid"></div><div class="pg" id="pg"></div>
+
+<h2>Best sellers</h2><div class="grid" id="best"></div>
+
+<h2 id="offers">Special offers</h2>
+<div class="offer"><div><b style="font-size:20px">Free delivery on orders over ৳1,000</b><div>Sample offer – edit the threshold in Settings.</div></div><a class="btn" style="background:#fff;color:var(--gd)" href="#shop">Shop now</a></div>
+
+<h2>Why choose us</h2>
+<div class="feat">
+<div class="box"><b>✔ Pharmacist-checked orders</b><div class="mu">Every order is confirmed by our team before dispatch.</div></div>
+<div class="box"><b>🔒 Prescription safety</b><div class="mu">Prescription-only items are never auto-approved.</div></div>
+<div class="box"><b>🚚 Home delivery</b><div class="mu">Delivery charges shown clearly by area.</div></div>
+<div class="box"><b>💬 Order on chat</b><div class="mu">No sign-up. Order via WhatsApp or Messenger.</div></div>
+</div>
+
+<h2>Customer reviews</h2>
+<div class="box mu">Real customer reviews will be displayed here once collected. (None are shown in this demo.)</div>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>How do I order?</summary><p>Add items to your cart, press Checkout, fill in your details and choose WhatsApp or Messenger. Your order summary opens ready to send.</p></details>
+<details><summary>Do I need a prescription?</summary><p>Items marked “Rx” need a valid prescription. Our pharmacist will verify it before confirming. We never auto-approve these orders.</p></details>
+<details><summary>When is my order confirmed?</summary><p>An order is only confirmed after our pharmacy replies to your message.</p></details>
+
+<h2 id="contact">Contact</h2>
+<div class="box">📍 [Your pharmacy address] &nbsp;•&nbsp; 📞 <span id="ph"></span> &nbsp;•&nbsp; Drug licence no.: [add your real licence number]</div>
+</div></main>
+
+<footer><div class="w">© <span id="yr"></span> MediCare Pharmacy (demo name) · About · Contact · Privacy Policy · Terms &amp; Conditions · Return Policy<br>Demo storefront with sample products. Information here is not medical advice; consult a doctor or pharmacist.</div></footer>
+
+<div class="fl"><a id="waF" style="background:var(--wa)" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a><a id="msF" style="background:var(--ms)" target="_blank" rel="noopener" aria-label="Messenger">✉</a></div>
+
+<div class="ov" id="detO"><div class="md"><button class="x" data-c>×</button><div id="det"></div></div></div>
+<div class="ov" id="cartO"><div class="md dr"><button class="x" data-c>×</button><h3>Your cart</h3><div id="cartB"></div></div></div>
+<div class="ov" id="coO"><div class="md"><button class="x" data-c>×</button><h3>Checkout</h3>
+<label>Full name *</label><input id="cn" autocomplete="name">
+<label>Mobile number *</label><input id="cp" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+<label>Delivery area *</label><select id="ca"></select>
+<label>Delivery address *</label><textarea id="cd" rows="2"></textarea>
+<label>Order notes (optional)</label><textarea id="cnote" rows="2"></textarea>
+<div id="rxn" class="note" style="display:none"><b>Prescription needed:</b> your cart has Rx items. Please be ready to send a photo of the prescription in the chat; our pharmacist will verify it before confirming. (Secure in-site upload needs the backend, a later step.)</div>
+<div id="sum"></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn wa" id="oWa" style="flex:1">Order via WhatsApp</button><button class="btn ms" id="oMs" style="flex:1">Order via Messenger</button></div>
+<p class="mu" id="coMsg"></p></div></div>
+<div class="ov" id="setO"><div class="md"><button class="x" data-c>×</button><h3>Shop settings</h3>
+<p class="mu">Demo: saved in this browser only. A real admin login and database come with the backend step.</p>
+<label>WhatsApp number (with country code, e.g. 8801XXXXXXXXX)</label><input id="sw">
+<label>Facebook Page URL or username</label><input id="sf">
+<label>Delivery charge – Dhaka (৳)</label><input id="s1" type="number" min="0">
+<label>Delivery charge – outside Dhaka (৳)</label><input id="s2" type="number" min="0">
+<label>Free delivery above (৳, 0 = off)</label><input id="s3" type="number" min="0">
+<button class="btn" id="sv" style="margin-top:12px">Save</button></div></div>
+
+<script>
+var CATS=[["Tablets & Capsules","💊"],["Syrups","🧴"],["Vitamins & Supplements","🍊"],["Baby Care","🍼"],["Personal Care","🧼"],["Medical Equipment","🩺"],["First Aid","🩹"],["Healthcare Products","🌡"],["Prescription Medicines","📄"]];
+// Sample demo products only – replace with your real, legally permitted items.
+var P=[
+[1,"Paracetamol 500 mg","Sample Brand A","Sample Pharma Ltd",0,25,22,60,"💊",0],
+[2,"Antacid Tablets","Sample Brand B","Demo Labs",0,40,40,35,"💊",0],
+[3,"Cough Syrup 100 ml","Sample Brand C","Sample Pharma Ltd",1,120,105,18,"🧴",0],
+[4,"Oral Saline (ORS) Sachet","Sample Brand D","Demo Labs",1,12,12,200,"🧴",0],
+[5,"Vitamin C 500 mg","Sample Brand E","Wellness Demo Co.",2,180,150,45,"🍊",0],
+[6,"Multivitamin Daily","Sample Brand F","Wellness Demo Co.",2,350,300,0,"🍊",0],
+[7,"Baby Diaper Rash Cream","Sample Brand G","Little Demo",3,220,200,22,"🍼",0],
+[8,"Baby Wipes (80 pcs)","Sample Brand H","Little Demo",3,260,235,40,"🍼",0],
+[9,"Hand Sanitizer 250 ml","Sample Brand I","CleanCare Demo",4,150,130,75,"🧼",0],
+[10,"Digital Thermometer","Sample Brand J","MediTools Demo",5,300,260,30,"🌡",0],
+[11,"Blood Pressure Monitor","Sample Brand K","MediTools Demo",5,2800,2500,8,"🩺",0],
+[12,"Adhesive Bandages (20)","Sample Brand L","FirstAid Demo",6,60,55,120,"🩹",0],
+[13,"Antiseptic Solution 100 ml","Sample Brand M","FirstAid Demo",6,90,80,50,"🩹",0],
+[14,"Pulse Oximeter","Sample Brand N","MediTools Demo",7,1500,1350,12,"🌡",0],
+[15,"Antibiotic Capsule (sample)","Sample Brand O","Demo Labs",8,200,200,25,"📄",1],
+[16,"Prescription Syrup (sample)","Sample Brand P","Demo Labs",8,150,150,15,"📄",1]
+].map(function(a){return{id:a[0],name:a[1],brand:a[2],mfr:a[3],cat:a[4],price:a[5],sale:a[6],stock:a[7],ic:a[8],rx:a[9]}});
+var $=function(i){return document.getElementById(i)};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var cfg=Object.assign({wa:"8801XXXXXXXXX",fb:"YourPageUsername",d1:60,d2:120,free:1000},ld("cfg",{}));
+var cart=ld("cart",{}),state={q:"",cat:-1,sort:"",rx:"",st:"",pg:1},PER=8;
+var tk=function(n){return "৳"+n.toLocaleString("en-US")};
+function byId(id){return P.filter(function(p){return p.id==id})[0]}
+function card(p){var d=p.price>p.sale?Math.round((1-p.sale/p.price)*100):0;
+return '<div class="p"><div class="img">'+p.ic+(d?'<span class="tag">-'+d+'%</span>':'')+(p.rx?'<span class="tag rx">Rx required</span>':'')+'</div><h3>'+p.name+'</h3><div class="mu">'+p.brand+' · '+p.mfr+'</div><div class="pr"><b>'+tk(p.sale)+'</b>'+(d?'<s>'+tk(p.price)+'</s>':'')+'</div><div class="st '+(p.stock?'in':'out')+'">'+(p.stock?'In stock ('+p.stock+')':'Out of stock')+'</div><div class="acts"><button class="btn" data-add="'+p.id+'"'+(p.stock?'':' disabled')+'>Add to Cart</button><button class="btn o" data-det="'+p.id+'">Details</button></div></div>'}
+function render(){
+var q=state.q.toLowerCase(),l=P.filter(function(p){return(state.cat<0||p.cat==state.cat)&&(!q||(p.name+p.brand+p.mfr).toLowerCase().indexOf(q)>-1)&&(!state.rx||(state.rx=="rx")==!!p.rx)&&(!state.st||p.stock>0)});
+if(state.sort=="pa")l.sort(function(a,b){return a.sale-b.sale});if(state.sort=="pd")l.sort(function(a,b){return b.sale-a.sale});if(state.sort=="n")l.sort(function(a,b){return a.name.localeCompare(b.name)});
+var pages=Math.max(1,Math.ceil(l.length/PER));if(state.pg>pages)state.pg=pages;
+$("grid").innerHTML=l.length?l.slice((state.pg-1)*PER,state.pg*PER).map(card).join(""):'<div class="box mu">No medicines match your search.</div>';
+var h="";for(var i=1;i<=pages;i++)h+='<button class="btn '+(i==state.pg?'':'o')+'" data-pg="'+i+'">'+i+'</button>';$("pg").innerHTML=pages>1?h:"";
+$("cats").innerHTML=CATS.map(function(c,i){return '<div class="cat'+(state.cat==i?' on':'')+'" data-cat="'+i+'"><i>'+c[1]+'</i>'+c[0]+'</div>'}).join("");}
+function cartLines(){return Object.keys(cart).map(function(id){var p=byId(id);return p?{p:p,q:cart[id]}:null}).filter(Boolean)}
+function totals(area){var sub=cartLines().reduce(function(s,l){return s+l.p.sale*l.q},0);var del=sub==0?0:(cfg.free>0&&sub>=cfg.free?0:(area=="out"?cfg.d2:cfg.d1));return{sub:sub,del:del,tot:sub+del}}
+function saveCart(){sv("cart",cart);$("cc").textContent=cartLines().reduce(function(s,l){return s+l.q},0);}
+function renderCart(){var L=cartLines();var t=totals("dhaka");
+$("cartB").innerHTML=L.length?L.map(function(l){return '<div class="ln"><div><b>'+l.p.name+'</b><div class="mu">'+tk(l.p.sale)+' each</div></div><div class="q"><button data-dec="'+l.p.id+'">−</button><b>'+l.q+'</b><button data-inc="'+l.p.id+'">+</button></div><div>'+tk(l.p.sale*l.q)+'</div><button class="x" data-rm="'+l.p.id+'" aria-label="Remove">🗑</button></div>'}).join("")+'<div class="tot"><span>Subtotal</span><b>'+tk(t.sub)+'</b></div><div class="mu">Delivery is calculated at checkout by area.</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn o" data-c style="flex:1">Continue shopping</button><button class="btn" id="goCo" style="flex:1">Checkout</button></div>':'<p class="mu">Your cart is empty.</p>';saveCart();}
+function open_(id){$(id).classList.add("s")}function close_(){document.querySelectorAll(".ov").forEach(function(o){o.classList.remove("s")})}
+function areaVal(){return $("ca").value}
+function renderSum(){var t=totals(areaVal());$("sum").innerHTML=cartLines().map(function(l){return '<div class="tot"><span>'+l.p.name+' × '+l.q+'</span><span>'+tk(l.p.sale*l.q)+'</span></div>'}).join("")+'<div class="tot"><span>Subtotal</span><span>'+tk(t.sub)+'</span></div><div class="tot"><span>Delivery</span><span>'+(t.del?tk(t.del):'Free')+'</span></div><div class="tot f"><span>Total</span><span>'+tk(t.tot)+'</span></div>';
+$("rxn").style.display=cartLines().some(function(l){return l.p.rx})?"block":"none"}
+function msg(){var t=totals(areaVal()),id="ORD-"+Date.now().toString(36).toUpperCase();
+var L=cartLines().map(function(l,i){return (i+1)+". "+l.p.name+" – "+l.q+" × "+tk(l.p.sale)+" = "+tk(l.q*l.p.sale)+(l.p.rx?" [Rx REQUIRED]":"")}).join("\n");
+var m="🛒 NEW ORDER\nOrder ID: "+id+"\nName: "+$("cn").value.trim()+"\nPhone: "+$("cp").value.trim()+"\n\nItems:\n"+L+"\n\nSubtotal: "+tk(t.sub)+"\nDelivery: "+(t.del?tk(t.del):"Free")+"\nTOTAL: "+tk(t.tot)+"\n\nArea: "+$("ca").selectedOptions[0].text+"\nAddress: "+$("cd").value.trim();
+if($("cnote").value.trim())m+="\nNotes: "+$("cnote").value.trim();
+if(cartLines().some(function(l){return l.p.rx}))m+="\n\n⚠ Contains prescription items – I will send my prescription for verification.";return m}
+function valid(){if(!cartLines().length){$("coMsg").textContent="Your cart is empty.";return false}
+if(!$("cn").value.trim()||!/^(?88)?01\d{9}$/.test($("cp").value.trim().replace(/[\s-]/g,""))||!$("cd").value.trim()){$("coMsg").textContent="Please enter your name, a valid Bangladeshi mobile number (01XXXXXXXXX) and delivery address.";return false}$("coMsg").textContent="";return true}
+function waUrl(t){return "https://wa.me/"+cfg.wa.replace(/\D/g,"")+(t?"?text="+encodeURIComponent(t):"")}
+function msUrl(){var s=cfg.fb.trim().replace(/\/+$/ ,"").split("/").pop().split("?")[0];return "https://m.me/"+s}
+function links(){["waHero","waF"].forEach(function(i){$(i).href=waUrl()});["msHero","msF"].forEach(function(i){$(i).href=msUrl()});$("ph").textContent="WhatsApp: "+cfg.wa}
+document.addEventListener("click",function(e){var t=e.target.closest("button,.cat,[data-c]");if(!t)return;var d=t.dataset;
+if("c" in d){close_();return}
+if(d.add){cart[d.add]=Math.min((cart[d.add]||0)+1,byId(d.add).stock);saveCart();renderCart();open_("cartO");return}
+if(d.inc){var p=byId(d.inc);cart[d.inc]=Math.min(cart[d.inc]+1,p.stock);renderCart();return}
+if(d.dec){cart[d.dec]--;if(cart[d.dec]<1)delete cart[d.dec];renderCart();return}
+if(d.rm){delete cart[d.rm];renderCart();return}
+if(d.pg){state.pg=+d.pg;render();$("shop").scrollIntoView();return}
+if(d.cat!==undefined){state.cat=state.cat==+d.cat?-1:+d.cat;state.pg=1;render();$("shop").scrollIntoView();return}
+if(d.det){var p=byId(d.det);$("det").innerHTML='<div class="img" style="height:140px;font-size:70px">'+p.ic+'</div><h3 style="margin-top:12px">'+p.name+'</h3><div class="mu">'+p.brand+' · '+p.mfr+'<br>Category: '+CATS[p.cat][0]+'</div><p><b>'+tk(p.sale)+'</b> '+(p.stock?'· In stock':'· Out of stock')+'</p>'+(p.rx?'<div class="note">Prescription required. Our pharmacist must verify your prescription before this item is confirmed.</div>':'')+'<p class="mu">Sample demo product. Add real product information from the manufacturer’s approved leaflet; avoid unsupported medical claims.</p><button class="btn" data-add="'+p.id+'"'+(p.stock?'':' disabled')+'>Add to Cart</button>';open_("detO");return}
+});
+document.addEventListener("click",function(e){var i=e.target.id;
+if(i=="cartBtn"){renderCart();open_("cartO")}
+if(i=="goCo"){close_();renderSum();open_("coO")}
+if(i=="setBtn"){$("sw").value=cfg.wa;$("sf").value=cfg.fb;$("s1").value=cfg.d1;$("s2").value=cfg.d2;$("s3").value=cfg.free;open_("setO")}
+if(i=="sv"){cfg={wa:$("sw").value||cfg.wa,fb:$("sf").value||cfg.fb,d1:+$("s1").value||0,d2:+$("s2").value||0,free:+$("s3").value||0};sv("cfg",cfg);links();close_()}
+if(i=="oWa"&&valid()){window.open(waUrl(msg()),"_blank");$("coMsg").textContent="WhatsApp opened with your order ready. Please press Send there. Your order is not confirmed until the pharmacy replies."}
+if(i=="oMs"&&valid()){var m=msg(),go=function(c){$("coMsg").textContent=(c?"Order summary copied. ":"Please copy your order summary manually. ")+"Messenger is opening: paste the message and press Send. Your order is not confirmed until the pharmacy replies.";window.open(msUrl(),"_blank")};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(function(){go(1)},function(){go(0);prompt("Copy your order:",m)})}else{go(0);prompt("Copy your order:",m)}}
+if(i=="qb"){state.q=$("q").value;state.pg=1;render();$("shop").scrollIntoView()}
+});
+$("q").addEventListener("keydown",function(e){if(e.key=="Enter")$("qb").click()});
+$("q").addEventListener("input",function(){state.q=this.value;state.pg=1;render()});
+["sort","rxf","stf"].forEach(function(i){$(i).addEventListener("change",function(){state[{sort:"sort",rxf:"rx",stf:"st"}[i]]=this.value;state.pg=1;render()})});
+$("ca").innerHTML='<option value="dhaka">Inside Dhaka</option><option value="out">Outside Dhaka</option>';
+$("ca").addEventListener("change",renderSum);
+$("best").innerHTML=P.filter(function(p){return[1,5,9,12].indexOf(p.id)>-1}).map(card).join("");
+$("yr").textContent=new Date().getFullYear();
+links();render();saveCart();
+</script></body></html>
